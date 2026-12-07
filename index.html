@@ -20,8 +20,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&family=Pacifico&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion, joyful and playful: a party, not a ceremony
-   IDEA a sticker-book party invitation: cut-out shapes, tilted tags and their real photos taped in
-   PICTURE their own photos as taped polaroids: rings in a spinning frame, the car selfie driving to the Armada selfie, a stack to flip
+   IDEA a sticker-book party invitation the couple drew themselves: cut-out shapes, tilted tags, cartoon versions of the two of them
+   PICTURE the couple as cartoon characters (from their photos), a little car driving them to Armada, a bouncing ring
    COLOUR warm cream ground, hot pink, sunny yellow, turquoise, tangerine; deep plum ink for every outline and text
    TYPE Fredoka display + Nunito text, Pacifico for their names
    LAYOUT one bright full-screen band per chapter; characters flank the names on wide screens, stand above them on phones */
@@ -50,7 +50,6 @@ section{position:relative;min-height:100svh;display:grid;place-items:center;padd
   <symbol id="squig" viewBox="0 0 120 30"><path d="M4 15q12-14 24 0t24 0 24 0 24 0 24 0" fill="none" stroke-width="7" stroke-linecap="round"/></symbol>
   <symbol id="heart" viewBox="0 0 40 36"><path d="M20 34S3 23 3 12A8.5 8.5 0 0120 8a8.5 8.5 0 0117 4c0 11-17 22-17 22z" stroke="#3a1d4a" stroke-width="2.5" stroke-linejoin="round"/></symbol>
   <symbol id="dot" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" stroke="#3a1d4a" stroke-width="2.5"/></symbol>
-  <symbol id="minicar" viewBox="-24 -15 48 30" overflow="visible"><g transform="translate(0 -4)"><path d="M-21 6h42a3 3 0 003-3V0a4 4 0 00-4-4h-6l-7-8h-16l-8 8h-4a3 3 0 00-3 3v4a3 3 0 003 3z" fill="#3a1d4a"/><path d="M-11-3l5-6h6v6zM3-9h7l5 6H3z" fill="#ffd23f"/><circle cx="-11" cy="7" r="4.5" fill="#fff" stroke="#3a1d4a" stroke-width="2.5"/><circle cx="12" cy="7" r="4.5" fill="#fff" stroke="#3a1d4a" stroke-width="2.5"/></g></symbol>
 </defs></svg>
 
 <style>
@@ -109,40 +108,93 @@ section{position:relative;min-height:100svh;display:grid;place-items:center;padd
 <style>
 #opening{background:var(--bg)}
 .blob{position:absolute;border-radius:50%;z-index:0}
-.quote{font:600 clamp(18px,2.6vw,24px)/1.45 Nunito,sans-serif;max-width:30ch;margin:0 auto clamp(14px,3vh,26px)}
+.quote{font:600 clamp(18px,2.6vw,24px)/1.45 Nunito,sans-serif;max-width:30ch;margin:0 auto clamp(10px,2vh,20px);color:var(--ink)}
 .quote span{background:var(--yel);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 6px;border-radius:6px}
-.pol{position:relative;display:block;background:#fff;padding:10px 10px 34px;border-radius:6px;box-shadow:10px 10px 0 var(--c,var(--pink)),0 14px 30px rgba(58,29,74,.18);rotate:var(--r,0deg);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .25s ease}
-.pol::before{content:"";position:absolute;top:-13px;left:50%;width:86px;height:26px;margin-left:-43px;background:rgba(255,210,63,.8);rotate:-5deg;z-index:2}
-.pol img{display:block;width:100%;height:auto;aspect-ratio:var(--ar,4/5);object-fit:cover;border-radius:3px;background:#f3e6d8}
-.pol:hover{scale:1.03}
-.pol.wig{animation:wiggle .55s ease}
-@keyframes wiggle{25%{rotate:calc(var(--r,0deg) - 5deg)}60%{rotate:calc(var(--r,0deg) + 4deg)}}
-.pol .cap{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:400 17px/1 Pacifico,cursive;color:var(--ink)}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(14px,3vw,44px)}
-.hero .pol{width:min(260px,100%);justify-self:center}
-.names{font-size:clamp(46px,7.6vw,92px);line-height:1.15;color:var(--pink);text-shadow:4px 4px 0 var(--ink)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:clamp(8px,2vw,28px)}
+.char{display:block;cursor:pointer;animation:bob 2.4s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.char.h{animation-delay:-1.2s}
+.char svg{display:block;width:min(170px,100%);height:auto;margin:0 auto;overflow:visible}
+.char.jump svg{animation:jump .7s cubic-bezier(.3,1.6,.6,1)}
+@keyframes bob{50%{translate:0 -8px}}
+@keyframes jump{0%{transform:translateY(0)}40%{transform:translateY(-38px) rotate(-6deg)}100%{transform:none}}
+.names{font-size:clamp(46px,8vw,92px);line-height:1.15;color:var(--pink);text-shadow:4px 4px 0 var(--ink);padding-bottom:clamp(20px,6vh,60px)}
 .names i{display:block;font-style:normal;font-size:.55em;color:var(--org);margin:.05em 0}
-.sub{font:600 clamp(20px,2.6vw,26px) Fredoka,sans-serif;margin:18px 0 0;display:inline-block;background:var(--tq);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:6px 22px;box-shadow:4px 4px 0 var(--ink);rotate:-2deg}
+.sub{font:600 clamp(20px,2.6vw,26px) Fredoka,sans-serif;margin:16px 0 0;display:inline-block;background:var(--tq);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:6px 22px;box-shadow:4px 4px 0 var(--ink);rotate:-2deg}
+.wave{transform-box:view-box;transform-origin:140px 172px;animation:wave .9s ease-in-out infinite alternate}
+@keyframes wave{from{rotate:-10deg}to{rotate:14deg}}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+@keyframes blink{0%,93%,100%{scale:1 1}96%{scale:1 .15}}
 .cue{position:absolute;left:50%;bottom:max(18px,2.5vh);transform:translateX(-50%);z-index:3;display:grid;justify-items:center;gap:6px;color:var(--ink);text-decoration:none;font:600 14px Fredoka,sans-serif}
 .cue i{width:26px;height:40px;border:3px solid var(--ink);border-radius:14px;position:relative;background:#fff}
 .cue i::after{content:"";position:absolute;left:50%;top:7px;width:6px;height:8px;margin-left:-3px;border-radius:3px;background:var(--pink);animation:wheel 1.6s ease-in-out infinite}
 @keyframes wheel{0%{opacity:0;transform:translateY(-2px)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
 #opening{padding-bottom:max(130px,16vh)}
-@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"a b" "n n";gap:10px 14px}.hero .p1{grid-area:a;justify-self:end}.hero .p2{grid-area:b;justify-self:start;margin-top:26px}.hero .names{grid-area:n;margin-top:12px}.hero .pol{width:min(165px,100%);padding:7px 7px 24px}.pol::before{width:64px;height:20px;margin-left:-32px;top:-10px}}
+@media(max-width:700px){.duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"a h" "n n";align-items:end}.duo .a{grid-area:a}.duo .h{grid-area:h}.duo .names{grid-area:n;padding-bottom:0;margin-top:8px}.char svg{width:min(140px,100%)}}
 </style>
 <section id="opening">
   <span class="blob" style="width:42vmax;height:42vmax;left:-14vmax;top:-16vmax;background:#ffd6e5"></span>
   <span class="blob" style="width:34vmax;height:34vmax;right:-12vmax;bottom:-14vmax;background:#fff0a8"></span>
-  <svg class="stk spin" style="left:6%;top:12%;width:44px;height:44px;fill:var(--yel)"><use href="#star"/></svg>
-  <svg class="stk flo" style="right:9%;top:10%;width:34px;height:34px;fill:var(--tq)"><use href="#spark"/></svg>
-  <svg class="stk" style="left:5%;bottom:16%;width:120px;height:30px;stroke:var(--tq)"><use href="#squig"/></svg>
-  <svg class="stk flo" style="right:6%;bottom:22%;width:30px;height:28px;fill:var(--pink);animation-delay:-1s"><use href="#heart"/></svg>
+  <svg class="stk spin" style="left:8%;top:14%;width:44px;height:44px;fill:var(--yel)"><use href="#star"/></svg>
+  <svg class="stk flo" style="right:10%;top:12%;width:34px;height:34px;fill:var(--tq)"><use href="#spark"/></svg>
+  <svg class="stk" style="left:6%;bottom:18%;width:120px;height:30px;stroke:var(--tq)"><use href="#squig"/></svg>
+  <svg class="stk flo" style="right:7%;bottom:24%;width:30px;height:28px;fill:var(--pink);animation-delay:-1s"><use href="#heart"/></svg>
+  <svg class="stk spin" style="left:46%;top:6%;width:22px;height:22px;fill:var(--org)"><use href="#dot"/></svg>
   <div class="wrap">
     <p class="quote rv"><span>“In a world full of chances, we were lucky enough to find each other.”</span></p>
-    <div class="hero">
-      <span class="pol p1 pop" style="--r:-5deg;--c:var(--tq);--d:.3s" role="button" tabindex="0" aria-label="Photo of Abdelrahman and Hadeer"><img src="hero1.jpg" alt="Hadeer and Abdelrahman smiling, she holds a bouquet" width="720" height="664"></span>
+    <div class="duo">
+      <span class="char a pop" style="--d:.3s" role="button" tabindex="0" aria-label="Abdelrahman, tap to make him jump"><svg viewBox="0 0 200 400" role="img" aria-label="Cartoon Abdelrahman">
+<ellipse cx="100" cy="393" rx="62" ry="7" fill="#3a1d4a" opacity=".12"/>
+<rect x="68" y="248" width="30" height="136" rx="12" fill="#22305a" stroke="#3a1d4a" stroke-width="3"/>
+<rect x="102" y="248" width="30" height="136" rx="12" fill="#22305a" stroke="#3a1d4a" stroke-width="3"/>
+<ellipse cx="80" cy="386" rx="23" ry="10" fill="#fff" stroke="#3a1d4a" stroke-width="3"/><ellipse cx="120" cy="386" rx="23" ry="10" fill="#fff" stroke="#3a1d4a" stroke-width="3"/>
+<path d="M62 174Q47 212 53 244" fill="none" stroke="#3a1d4a" stroke-width="30" stroke-linecap="round"/><path d="M62 174Q47 212 53 244" fill="none" stroke="#fbf1dc" stroke-width="23" stroke-linecap="round"/>
+<circle cx="53" cy="252" r="11" fill="#e3a982" stroke="#3a1d4a" stroke-width="3"/>
+<path d="M57 166Q100 146 143 166L147 262Q100 274 53 262Z" fill="#fbf1dc" stroke="#3a1d4a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M100 170V262" stroke="#e5d2ab" stroke-width="2"/>
+<g fill="#cdb68a"><circle cx="100" cy="192" r="2.6"/><circle cx="100" cy="214" r="2.6"/><circle cx="100" cy="236" r="2.6"/></g>
+<rect x="89" y="126" width="22" height="30" rx="8" fill="#e3a982" stroke="#3a1d4a" stroke-width="3"/>
+<path d="M83 151L100 173L117 151" fill="#fff8ea" stroke="#3a1d4a" stroke-width="3" stroke-linejoin="round"/>
+<g class="wave"><path d="M140 174Q160 150 168 120" fill="none" stroke="#3a1d4a" stroke-width="30" stroke-linecap="round"/><path d="M140 174Q160 150 168 120" fill="none" stroke="#fbf1dc" stroke-width="23" stroke-linecap="round"/>
+<rect x="157" y="126" width="18" height="9" rx="3" fill="#cfd3dc" stroke="#3a1d4a" stroke-width="2.5" transform="rotate(-68 166 130)"/>
+<circle cx="169" cy="110" r="12" fill="#e3a982" stroke="#3a1d4a" stroke-width="3"/></g>
+<g>
+<circle cx="57" cy="98" r="10" fill="#e3a982" stroke="#3a1d4a" stroke-width="3"/><circle cx="143" cy="98" r="10" fill="#e3a982" stroke="#3a1d4a" stroke-width="3"/>
+<ellipse cx="100" cy="94" rx="44" ry="48" fill="#e3a982" stroke="#3a1d4a" stroke-width="3"/>
+<path d="M57 96Q58 144 100 146Q142 144 143 96Q139 133 100 134Q61 133 57 96Z" fill="#3b2a22"/>
+<path d="M55 92Q51 44 100 40Q149 44 145 92Q137 66 116 63Q100 59 84 63Q63 67 55 92Z" fill="#241814"/>
+<g fill="#241814"><circle cx="66" cy="63" r="9"/><circle cx="80" cy="53" r="10"/><circle cx="98" cy="48" r="10.5"/><circle cx="116" cy="50" r="10"/><circle cx="131" cy="59" r="9"/><circle cx="140" cy="73" r="7"/><circle cx="59" cy="76" r="7"/></g>
+<path d="M71 79Q81 72 92 77M108 77Q119 72 129 79" fill="none" stroke="#241814" stroke-width="5.5" stroke-linecap="round"/>
+<g class="eyes"><path d="M73 94Q81 86 90 94M110 94Q119 86 127 94" fill="none" stroke="#3a1d4a" stroke-width="4" stroke-linecap="round"/></g>
+<path d="M99 99Q105 106 99 110" fill="none" stroke="#3a1d4a" stroke-width="2.5" stroke-linecap="round"/>
+<ellipse cx="71" cy="110" rx="7" ry="4" fill="#ff7f9c" opacity=".5"/><ellipse cx="129" cy="110" rx="7" ry="4" fill="#ff7f9c" opacity=".5"/>
+<path d="M86 115Q100 109 114 115" fill="none" stroke="#3b2a22" stroke-width="4" stroke-linecap="round"/>
+<path d="M80 117Q100 141 120 117Q100 123 80 117Z" fill="#fff" stroke="#3a1d4a" stroke-width="3" stroke-linejoin="round"/>
+</g>
+</svg></span>
       <h1 class="names pac pop" style="--d:.55s">Abdelrahman <i>&amp;</i> Hadeer</h1>
-      <span class="pol p2 pop" style="--r:5deg;--c:var(--pink);--d:.45s" role="button" tabindex="0" aria-label="Photo of Abdelrahman and Hadeer on a sofa"><img src="hero2.jpg" alt="Abdelrahman and Hadeer sitting together on a sofa" width="656" height="720"></span>
+      <span class="char h pop" style="--d:.45s" role="button" tabindex="0" aria-label="Hadeer, tap to make her jump"><svg viewBox="0 0 200 400" role="img" aria-label="Cartoon Hadeer">
+<ellipse cx="100" cy="393" rx="62" ry="7" fill="#3a1d4a" opacity=".12"/>
+<ellipse cx="86" cy="388" rx="15" ry="7" fill="#fff" stroke="#3a1d4a" stroke-width="3"/><ellipse cx="114" cy="388" rx="15" ry="7" fill="#fff" stroke="#3a1d4a" stroke-width="3"/>
+<path d="M64 168Q100 152 136 168L158 384Q100 394 42 384Z" fill="#fffaf1" stroke="#3a1d4a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M84 280L76 380M116 280L124 380" stroke="#eee1cd" stroke-width="2.5"/>
+<path d="M66 170Q32 212 43 262Q72 273 97 254Q84 214 66 170Z" fill="#fffaf1" stroke="#3a1d4a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M134 170Q168 212 157 262Q128 273 103 254Q116 214 134 170Z" fill="#fffaf1" stroke="#3a1d4a" stroke-width="3" stroke-linejoin="round"/>
+<g>
+<path d="M50 112Q46 38 100 32Q154 38 150 112Q152 160 140 180Q100 198 60 180Q48 160 50 112Z" fill="#2a3d75" stroke="#3a1d4a" stroke-width="3"/>
+<path d="M62 60Q100 40 138 60" fill="none" stroke="#3f58a3" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="100" cy="103" rx="34" ry="40" fill="#f4cdb2" stroke="#3a1d4a" stroke-width="2.5"/>
+<path d="M64 168Q100 186 136 168" fill="none" stroke="#1b2a57" stroke-width="3"/>
+<path d="M79 86Q87 80 95 84M105 84Q113 80 121 86" fill="none" stroke="#4a2f25" stroke-width="3" stroke-linecap="round"/>
+<g class="eyes"><path d="M81 98Q88 91 95 98M105 98Q112 91 119 98M81 98L77 94M119 98L123 94" fill="none" stroke="#3a1d4a" stroke-width="3.5" stroke-linecap="round"/></g>
+<path d="M99 104Q103 109 99 112" fill="none" stroke="#3a1d4a" stroke-width="2.2" stroke-linecap="round"/>
+<ellipse cx="82" cy="113" rx="7" ry="4" fill="#ff7f9c" opacity=".55"/><ellipse cx="118" cy="113" rx="7" ry="4" fill="#ff7f9c" opacity=".55"/>
+<path d="M87 117Q100 132 113 117Q100 121 87 117Z" fill="#fff" stroke="#d64a6e" stroke-width="2.5" stroke-linejoin="round"/>
+</g>
+<g fill="#cfd6e4" stroke="#3a1d4a" stroke-width="1.5"><ellipse cx="80" cy="193" rx="3" ry="4.5"/><ellipse cx="90" cy="198" rx="3" ry="5"/><ellipse cx="110" cy="198" rx="3" ry="5"/><ellipse cx="120" cy="193" rx="3" ry="4.5"/></g>
+<path d="M66 214Q100 196 134 214L106 300L94 300Z" fill="#fff0f5" stroke="#3a1d4a" stroke-width="2.5" stroke-linejoin="round"/><path d="M74 218L100 292M126 218L100 292" stroke="#f3c8d7" stroke-width="2"/><g fill="#6cc070" stroke="#3a1d4a" stroke-width="2"><ellipse cx="66" cy="214" rx="9" ry="4.5" transform="rotate(-35 66 214)"/><ellipse cx="134" cy="214" rx="9" ry="4.5" transform="rotate(35 134 214)"/><ellipse cx="84" cy="200" rx="9" ry="4.5" transform="rotate(-70 84 200)"/><ellipse cx="118" cy="198" rx="9" ry="4.5" transform="rotate(70 118 198)"/></g><circle cx="80" cy="212" r="9.5" fill="#ff4f8b" stroke="#3a1d4a" stroke-width="2"/><path d="M76 212a4 4 0 1 1 4 4" fill="none" stroke="#c62a62" stroke-width="2"/><circle cx="95" cy="203" r="9.5" fill="#ffffff" stroke="#3a1d4a" stroke-width="2"/><path d="M91 203a4 4 0 1 1 4 4" fill="none" stroke="#e3d6c6" stroke-width="2"/><circle cx="110" cy="202" r="9.5" fill="#ff4f8b" stroke="#3a1d4a" stroke-width="2"/><path d="M106 202a4 4 0 1 1 4 4" fill="none" stroke="#c62a62" stroke-width="2"/><circle cx="124" cy="211" r="9.5" fill="#ffffff" stroke="#3a1d4a" stroke-width="2"/><path d="M120 211a4 4 0 1 1 4 4" fill="none" stroke="#e3d6c6" stroke-width="2"/><circle cx="87" cy="222" r="9.5" fill="#ffffff" stroke="#3a1d4a" stroke-width="2"/><path d="M83 222a4 4 0 1 1 4 4" fill="none" stroke="#e3d6c6" stroke-width="2"/><circle cx="102" cy="215" r="9.5" fill="#ff4f8b" stroke="#3a1d4a" stroke-width="2"/><path d="M98 215a4 4 0 1 1 4 4" fill="none" stroke="#c62a62" stroke-width="2"/><circle cx="117" cy="222" r="9.5" fill="#ff4f8b" stroke="#3a1d4a" stroke-width="2"/><path d="M113 222a4 4 0 1 1 4 4" fill="none" stroke="#c62a62" stroke-width="2"/><circle cx="100" cy="228" r="9.5" fill="#ffffff" stroke="#3a1d4a" stroke-width="2"/><path d="M96 228a4 4 0 1 1 4 4" fill="none" stroke="#e3d6c6" stroke-width="2"/><circle cx="72" cy="224" r="9.5" fill="#ff4f8b" stroke="#3a1d4a" stroke-width="2"/><path d="M68 224a4 4 0 1 1 4 4" fill="none" stroke="#c62a62" stroke-width="2"/><circle cx="128" cy="224" r="9.5" fill="#ffffff" stroke="#3a1d4a" stroke-width="2"/><path d="M124 224a4 4 0 1 1 4 4" fill="none" stroke="#e3d6c6" stroke-width="2"/>
+<circle cx="89" cy="252" r="9" fill="#f4cdb2" stroke="#3a1d4a" stroke-width="2.5"/><circle cx="111" cy="252" r="9" fill="#f4cdb2" stroke="#3a1d4a" stroke-width="2.5"/>
+<path d="M107 247h8" stroke="#ffd23f" stroke-width="3" stroke-linecap="round"/>
+</svg></span>
     </div>
     <p class="sub rv" style="--d:.8s">A new chapter begins…</p>
   </div>
@@ -153,18 +205,16 @@ section{position:relative;min-height:100svh;display:grid;place-items:center;padd
 <style>
 #invitation{background:var(--pink);color:#fff}
 .lead{font:700 clamp(21px,3vw,30px)/1.4 Nunito,sans-serif;max-width:30ch;margin:0 auto;color:#fff;text-shadow:2px 2px 0 rgba(58,29,74,.35)}
-.rph{position:relative;width:min(280px,62vw);aspect-ratio:1;margin:clamp(34px,5vh,50px) auto 26px;cursor:pointer}
-.rph::before{content:"";position:absolute;inset:-18px;border:4px dashed var(--yel);border-radius:50%;animation:spin 16s linear infinite}
-.rph img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;border-radius:50%;border:8px solid #fff;box-shadow:8px 8px 0 var(--ink);display:block}
-.rph .tw{position:absolute;width:30px;height:30px;fill:var(--yel);animation:twinkle 1.6s ease-in-out infinite}
-@keyframes twinkle{50%{scale:.45;opacity:.5}}
-.rph .badge{position:absolute;right:-14px;bottom:8px;font:700 17px Fredoka,sans-serif;background:var(--yel);color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:6px 14px;box-shadow:3px 3px 0 var(--ink);rotate:8deg}
+.ring{width:min(190px,46vw);height:auto;display:block;margin:clamp(24px,4vh,40px) auto 12px;overflow:visible}
+.ring .r{animation:ringbob 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ringbob{50%{transform:translateY(-10px) rotate(6deg)}}
+.ring .tw{transform-box:fill-box;transform-origin:center;animation:twinkle 1.6s ease-in-out infinite}
+@keyframes twinkle{50%{scale:.4;opacity:.4}}
 .big{font-size:clamp(46px,9vw,104px);color:var(--yel);text-shadow:5px 5px 0 var(--ink);margin:0}
 .big .l{display:inline-block;animation:wob 1.8s ease-in-out infinite}
 @keyframes wob{0%,100%{transform:translateY(0)}25%{transform:translateY(-12px) rotate(-4deg)}50%{transform:translateY(0)}}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
-.chip{font:600 15px Fredoka,sans-serif;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:6px 16px;box-shadow:3px 3px 0 var(--ink);animation:flo 3s ease-in-out infinite}
-.chip:nth-child(2){animation-delay:-1s;rotate:-3deg}.chip:nth-child(3){animation-delay:-2s;rotate:2deg}
+.chip{font:600 15px Fredoka,sans-serif;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:6px 16px;box-shadow:3px 3px 0 var(--ink)}
 </style>
 <section id="invitation">
   <svg class="stk spin" style="left:7%;top:12%;width:56px;height:56px;fill:var(--yel)"><use href="#star"/></svg>
@@ -173,12 +223,17 @@ section{position:relative;min-height:100svh;display:grid;place-items:center;padd
   <svg class="stk flo" style="left:10%;bottom:16%;width:38px;height:38px;fill:var(--tq);animation-delay:-2s"><use href="#spark"/></svg>
   <div class="wrap">
     <p class="lead rv">“With hearts full of joy and gratitude, we would love for you to be part of a moment that means the world to us.”</p>
-    <div class="rph pop" style="--d:.3s" role="button" tabindex="0" aria-label="Photo of their engagement rings">
-      <img src="rings.jpg" alt="Abdelrahman and Hadeer showing their engagement rings" width="576" height="720">
-      <svg class="tw" style="left:-8px;top:6px"><use href="#spark"/></svg>
-      <svg class="tw" style="right:4px;top:-14px;width:22px;height:22px;animation-delay:-.8s;fill:#fff"><use href="#spark"/></svg>
-      <span class="badge">Rings on</span>
-    </div>
+    <svg class="ring pop" style="--d:.3s" viewBox="0 0 200 170" aria-hidden="true">
+      <g class="r">
+        <ellipse cx="100" cy="108" rx="54" ry="50" fill="none" stroke="#3a1d4a" stroke-width="20"/>
+        <ellipse cx="100" cy="108" rx="54" ry="50" fill="none" stroke="#ffd23f" stroke-width="13"/>
+        <path d="M70 66 Q100 76 130 66" fill="none" stroke="#fff2b0" stroke-width="4" stroke-linecap="round"/>
+        <path d="M78 40 L100 18 L122 40 L100 66 Z" fill="#bff4ff" stroke="#3a1d4a" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M78 40 H122 M100 18 L92 40 L100 66 L108 40 Z" fill="none" stroke="#3a1d4a" stroke-width="2.5" stroke-linejoin="round"/>
+      </g>
+      <use class="tw" href="#spark" x="138" y="6" width="28" height="28" fill="#fff"/>
+      <use class="tw" href="#spark" x="30" y="30" width="20" height="20" fill="#ffd23f" style="animation-delay:-.8s"/>
+    </svg>
     <h2 class="big pop" style="--d:.6s" id="eng">We’re getting engaged!</h2>
     <div class="chips rv" style="--d:.9s"><span class="chip">She said yes</span><span class="chip">Rings on</span><span class="chip">Party time</span></div>
   </div>
@@ -240,48 +295,88 @@ section{position:relative;min-height:100svh;display:grid;place-items:center;padd
   </div>
 </section>
 
-
 <!-- 4 · Destination -->
 <style>
 #place{background:var(--tq)}
 .pline{font:700 clamp(22px,3.4vw,34px)/1.25 Fredoka,sans-serif;max-width:24ch;margin:0 auto;color:#fff;text-shadow:3px 3px 0 var(--ink)}
-.trip{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.9fr) minmax(0,.8fr);align-items:center;gap:0;margin:clamp(30px,5vh,46px) 0 6px}
-.trip .pol{padding:8px 8px 30px}
-.trip .car{--ar:16/10;--r:-4deg;--c:var(--org)}
-.trip .arm{--ar:3/4;--r:4deg;--c:var(--pink)}
-.lbl{position:absolute;z-index:3;font:700 15px Fredoka,sans-serif;background:var(--yel);color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:4px 12px;box-shadow:3px 3px 0 var(--ink);white-space:nowrap}
-.car .lbl{left:-10px;bottom:-14px;rotate:-6deg}
-.arm .lbl{right:-12px;bottom:-14px;rotate:5deg;background:#fff}
-.route{width:100%;height:auto;display:block;overflow:visible}
-.route.v{display:none}
-.pin{position:absolute;left:50%;top:-58px;width:40px;height:52px;margin-left:-20px;z-index:3;animation:pinb 1.2s ease-in-out infinite}
-@keyframes pinb{50%{translate:0 -10px}}
-.venue{font-size:clamp(44px,7vw,78px);color:var(--yel);text-shadow:4px 4px 0 var(--ink);margin:24px 0 22px}
+.scene{width:min(760px,100%);height:auto;display:block;margin:clamp(14px,3vh,26px) auto 0;overflow:visible}
+.car{animation:carbob .5s ease-in-out infinite alternate}
+@keyframes carbob{to{transform:translateY(-3px)}}
+.whl{transform-box:fill-box;transform-origin:center;animation:spin .7s linear infinite}
+.road{stroke-dasharray:26 22;animation:road .6s linear infinite}
+@keyframes road{to{stroke-dashoffset:48}}
+.pin{transform-box:fill-box;transform-origin:50% 100%;animation:pinb 1.2s ease-in-out infinite}
+@keyframes pinb{50%{transform:translateY(-10px)}}
+.bulb{animation:bl 1.4s ease-in-out infinite}
+@keyframes bl{50%{opacity:.35}}
+.venue{font-size:clamp(44px,7vw,78px);color:var(--yel);text-shadow:4px 4px 0 var(--ink);margin:14px 0 22px}
 .acts{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
 .toast{min-height:24px;margin:12px 0 0;font-weight:800;color:var(--ink)}
-@media(max-width:700px){.trip{grid-template-columns:minmax(0,1fr);justify-items:center}.trip .car{width:min(330px,92%)}.trip .arm{width:min(220px,62%);margin-top:56px}.route.h{display:none}.route.v{display:block;width:120px;margin:4px auto -20px}}
 </style>
 <section id="place">
-  <svg class="stk spin" style="left:6%;top:10%;width:46px;height:46px;fill:var(--yel)"><use href="#star"/></svg>
-  <svg class="stk flo" style="right:8%;top:14%;width:36px;height:34px;fill:var(--pink)"><use href="#heart"/></svg>
+  <svg class="stk spin" style="left:6%;top:12%;width:46px;height:46px;fill:var(--yel)"><use href="#star"/></svg>
+  <svg class="stk flo" style="right:9%;top:16%;width:36px;height:34px;fill:var(--pink)"><use href="#heart"/></svg>
   <div class="wrap">
     <p class="pline rv">“Every beautiful moment deserves a beautiful setting.”</p>
-    <div class="trip">
-      <span class="pol car pop" style="--d:.2s" role="button" tabindex="0" aria-label="Photo of Abdelrahman and Hadeer in the car"><img src="car.jpg" alt="Abdelrahman and Hadeer smiling in the car" width="720" height="450"><span class="lbl">On our way</span></span>
-      <div class="rv" style="--d:.4s">
-        <svg class="route h" viewBox="0 0 300 140" aria-hidden="true">
-          <path id="rh" d="M6 100C70 10 150 140 230 60S290 40 296 40" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 14"/>
-          <g><use href="#minicar" x="-24" y="-15" width="48" height="30"/><animateMotion dur="4.5s" repeatCount="indefinite" rotate="auto"><mpath href="#rh"/></animateMotion></g>
-        </svg>
-        <svg class="route v" viewBox="0 0 120 200" aria-hidden="true">
-          <path id="rv" d="M60 4C0 60 120 110 60 196" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 14"/>
-          <g><use href="#minicar" x="-24" y="-15" width="48" height="30"/><animateMotion dur="4s" repeatCount="indefinite" rotate="auto"><mpath href="#rv"/></animateMotion></g>
-        </svg>
-      </div>
-      <span class="pol arm pop" style="--d:.55s" role="button" tabindex="0" aria-label="Photo of Abdelrahman and Hadeer at Armada">
-        <svg class="pin" viewBox="0 0 40 52" aria-hidden="true"><path d="M20 2C10 2 3 9 3 18c0 13 17 31 17 31s17-18 17-31C37 9 30 2 20 2z" fill="#ff4f8b" stroke="#3a1d4a" stroke-width="3"/><circle cx="20" cy="18" r="6.5" fill="#fff" stroke="#3a1d4a" stroke-width="2.5"/></svg>
-        <img src="armada.jpg" alt="Abdelrahman and Hadeer at the entrance of Armada" width="472" height="720"><span class="lbl">Next stop: Armada</span></span>
-    </div>
+    <svg class="scene rv" style="--d:.2s" viewBox="0 0 600 250" aria-hidden="true">
+      <defs><clipPath id="win"><path d="M68 84Q86 36 150 34Q214 36 232 84Z"/></clipPath></defs>
+      <rect x="-200" y="200" width="1000" height="60" fill="#3a1d4a"/>
+      <path class="road" d="M-200 230H800" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <!-- hall -->
+      <g transform="translate(410 46)">
+        <path d="M-6 52Q80 -4 166 52Z" fill="#ff4f8b" stroke="#3a1d4a" stroke-width="4" stroke-linejoin="round"/>
+        <rect x="4" y="52" width="152" height="102" rx="6" fill="#fff4e6" stroke="#3a1d4a" stroke-width="4"/>
+        <rect x="22" y="62" width="116" height="30" rx="8" fill="#3a1d4a"/>
+        <text x="80" y="84" text-anchor="middle" font-family="Fredoka,Nunito,sans-serif" font-weight="700" font-size="20" fill="#ffd23f" letter-spacing="1">ARMADA</text>
+        <path d="M60 154V122a20 20 0 0140 0v32Z" fill="#ff9a3c" stroke="#3a1d4a" stroke-width="4"/>
+        <circle cx="30" cy="120" r="11" fill="#ffd23f" stroke="#3a1d4a" stroke-width="3"/><circle cx="130" cy="120" r="11" fill="#ffd23f" stroke="#3a1d4a" stroke-width="3"/>
+        <path d="M-6 52Q80 74 166 52" fill="none" stroke="#3a1d4a" stroke-width="2"/>
+        <g class="bulb"><circle cx="20" cy="56" r="4" fill="#ffd23f"/><circle cx="60" cy="62" r="4" fill="#2ec4b6"/><circle cx="100" cy="62" r="4" fill="#ffd23f"/><circle cx="140" cy="56" r="4" fill="#2ec4b6"/></g>
+        <g class="pin"><path d="M80 -40c-13 0-22 9-22 21 0 16 22 33 22 33s22-17 22-33c0-12-9-21-22-21z" fill="#ff4f8b" stroke="#3a1d4a" stroke-width="3.5"/><circle cx="80" cy="-19" r="8" fill="#fff" stroke="#3a1d4a" stroke-width="3"/></g>
+      </g>
+      <!-- car -->
+      <g transform="translate(70 46)"><g class="car">
+        <path d="M2 128 L-34 146 M2 138 L-58 166" stroke="#3a1d4a" stroke-width="2"/>
+        <rect x="-50" y="138" width="20" height="24" rx="3" fill="#cfd4de" stroke="#3a1d4a" stroke-width="3" transform="rotate(-12 -40 150)"/>
+        <rect x="-74" y="156" width="20" height="24" rx="3" fill="#cfd4de" stroke="#3a1d4a" stroke-width="3" transform="rotate(10 -64 168)"/>
+        <path d="M50 86Q72 22 150 20Q228 22 250 86Z" fill="#ff9a3c" stroke="#3a1d4a" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M68 84Q86 36 150 34Q214 36 232 84Z" fill="#c9f3ff"/>
+        <g clip-path="url(#win)">
+          <g transform="translate(116 62) scale(.56) translate(-100 -94)"><g>
+<circle cx="57" cy="98" r="10" fill="#e3a982" stroke="#3a1d4a" stroke-width="3"/><circle cx="143" cy="98" r="10" fill="#e3a982" stroke="#3a1d4a" stroke-width="3"/>
+<ellipse cx="100" cy="94" rx="44" ry="48" fill="#e3a982" stroke="#3a1d4a" stroke-width="3"/>
+<path d="M57 96Q58 144 100 146Q142 144 143 96Q139 133 100 134Q61 133 57 96Z" fill="#3b2a22"/>
+<path d="M55 92Q51 44 100 40Q149 44 145 92Q137 66 116 63Q100 59 84 63Q63 67 55 92Z" fill="#241814"/>
+<g fill="#241814"><circle cx="66" cy="63" r="9"/><circle cx="80" cy="53" r="10"/><circle cx="98" cy="48" r="10.5"/><circle cx="116" cy="50" r="10"/><circle cx="131" cy="59" r="9"/><circle cx="140" cy="73" r="7"/><circle cx="59" cy="76" r="7"/></g>
+<path d="M71 79Q81 72 92 77M108 77Q119 72 129 79" fill="none" stroke="#241814" stroke-width="5.5" stroke-linecap="round"/>
+<g class="eyes"><path d="M73 94Q81 86 90 94M110 94Q119 86 127 94" fill="none" stroke="#3a1d4a" stroke-width="4" stroke-linecap="round"/></g>
+<path d="M99 99Q105 106 99 110" fill="none" stroke="#3a1d4a" stroke-width="2.5" stroke-linecap="round"/>
+<ellipse cx="71" cy="110" rx="7" ry="4" fill="#ff7f9c" opacity=".5"/><ellipse cx="129" cy="110" rx="7" ry="4" fill="#ff7f9c" opacity=".5"/>
+<path d="M86 115Q100 109 114 115" fill="none" stroke="#3b2a22" stroke-width="4" stroke-linecap="round"/>
+<path d="M80 117Q100 141 120 117Q100 123 80 117Z" fill="#fff" stroke="#3a1d4a" stroke-width="3" stroke-linejoin="round"/>
+</g></g>
+          <g transform="translate(186 64) scale(.56) translate(-100 -104)"><g>
+<path d="M50 112Q46 38 100 32Q154 38 150 112Q152 160 140 180Q100 198 60 180Q48 160 50 112Z" fill="#2a3d75" stroke="#3a1d4a" stroke-width="3"/>
+<path d="M62 60Q100 40 138 60" fill="none" stroke="#3f58a3" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="100" cy="103" rx="34" ry="40" fill="#f4cdb2" stroke="#3a1d4a" stroke-width="2.5"/>
+<path d="M64 168Q100 186 136 168" fill="none" stroke="#1b2a57" stroke-width="3"/>
+<path d="M79 86Q87 80 95 84M105 84Q113 80 121 86" fill="none" stroke="#4a2f25" stroke-width="3" stroke-linecap="round"/>
+<g class="eyes"><path d="M81 98Q88 91 95 98M105 98Q112 91 119 98M81 98L77 94M119 98L123 94" fill="none" stroke="#3a1d4a" stroke-width="3.5" stroke-linecap="round"/></g>
+<path d="M99 104Q103 109 99 112" fill="none" stroke="#3a1d4a" stroke-width="2.2" stroke-linecap="round"/>
+<ellipse cx="82" cy="113" rx="7" ry="4" fill="#ff7f9c" opacity=".55"/><ellipse cx="118" cy="113" rx="7" ry="4" fill="#ff7f9c" opacity=".55"/>
+<path d="M87 117Q100 132 113 117Q100 121 87 117Z" fill="#fff" stroke="#d64a6e" stroke-width="2.5" stroke-linejoin="round"/>
+</g></g>
+        </g>
+        <path d="M68 84Q86 36 150 34Q214 36 232 84Z" fill="none" stroke="#3a1d4a" stroke-width="3.5"/>
+        <rect x="0" y="80" width="300" height="74" rx="34" fill="#ff9a3c" stroke="#3a1d4a" stroke-width="4"/>
+        <path d="M150 84V150" stroke="#3a1d4a" stroke-width="3"/>
+        <rect x="112" y="102" width="22" height="7" rx="3" fill="#3a1d4a"/><rect x="166" y="102" width="22" height="7" rx="3" fill="#3a1d4a"/>
+        <circle cx="286" cy="112" r="10" fill="#ffd23f" stroke="#3a1d4a" stroke-width="3"/>
+        <circle cx="12" cy="110" r="7" fill="#ff4f8b" stroke="#3a1d4a" stroke-width="3"/>
+        <g transform="translate(70 154)"><g class="whl"><circle r="26" fill="#3a1d4a"/><circle r="12" fill="#fff"/><path d="M0-12V12M-12 0H12" stroke="#3a1d4a" stroke-width="3"/></g></g>
+        <g transform="translate(232 154)"><g class="whl"><circle r="26" fill="#3a1d4a"/><circle r="12" fill="#fff"/><path d="M0-12V12M-12 0H12" stroke="#3a1d4a" stroke-width="3"/></g></g>
+      </g></g>
+    </svg>
     <h2 class="venue pac pop" style="--d:.4s">Armada Hall</h2>
     <div class="acts rv" style="--d:.55s">
       <a class="btn pk" href="https://maps.app.goo.gl/jekDStVnfRh1WBWb6?g_st=ic" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Find Your Way</a>
@@ -294,40 +389,31 @@ section{position:relative;min-height:100svh;display:grid;place-items:center;padd
 <!-- 5 · A little more love -->
 <style>
 #love{background:linear-gradient(160deg,var(--org) 0%,var(--pink) 100%);color:#fff}
-.lgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,64px);align-items:center;text-align:left}
+.lgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,4vw,56px);align-items:center;text-align:left}
 .love1{font-size:clamp(32px,5vw,58px);color:#fff;text-shadow:4px 4px 0 var(--ink)}
 .love1 .w{display:inline-block}
 .js .love1 .w{opacity:0;transform:translateY(.5em) scale(.6);transition:opacity .5s ease,transform .6s cubic-bezier(.34,1.7,.64,1)}
 .love1.in .w{opacity:1;transform:none}
 .love2{display:inline-block;font:800 clamp(18px,2.4vw,23px)/1.45 Nunito,sans-serif;color:var(--ink);background:var(--yel);border:3px solid var(--ink);border-radius:16px;padding:10px 18px;box-shadow:5px 5px 0 var(--ink);rotate:-1.5deg;margin:26px 0 0;max-width:34ch}
-.deck{position:relative;width:min(280px,66vw);aspect-ratio:.74;margin:0 auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.deck .pol{position:absolute;inset:0;--ar:auto;cursor:inherit;transition:transform .7s cubic-bezier(.34,1.3,.64,1),rotate .7s ease;box-shadow:8px 8px 0 var(--c,var(--yel)),0 14px 30px rgba(58,29,74,.25)}
-.deck .pol img{height:100%!important;aspect-ratio:auto}
-.deck .pol.out{transform:translate(70%,-12%) rotate(24deg)}
-.hint{display:block;text-align:center;margin-top:22px;font:600 15px Fredoka,sans-serif;color:#fff}
-.fh{position:absolute;bottom:-40px;z-index:1;fill:#fff;opacity:.75;animation:up 7s linear infinite}
+.bq{width:min(300px,70vw);height:auto;display:block;margin:0 auto;overflow:visible;animation:sway 3s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes sway{50%{rotate:4deg}}
+.fh{position:absolute;bottom:-40px;z-index:1;fill:#fff;opacity:.8;animation:up 7s linear infinite}
 @keyframes up{to{transform:translateY(-120vh) rotate(30deg)}}
-@media(max-width:760px){.lgrid{grid-template-columns:minmax(0,1fr);text-align:center}.deck{width:min(230px,62vw)}}
+@media(max-width:600px){.scene{width:112%;max-width:none;margin-left:-6%}}
+@media(max-width:760px){.lgrid{grid-template-columns:minmax(0,1fr);text-align:center}.bq{width:min(200px,52vw)}}
 </style>
 <section id="love">
   <svg class="fh" style="left:8%;width:30px;height:28px"><use href="#heart"/></svg>
-  <svg class="fh" style="left:34%;width:20px;height:18px;animation-delay:-2s;animation-duration:9s"><use href="#heart"/></svg>
-  <svg class="fh" style="left:64%;width:26px;height:24px;animation-delay:-4s;fill:var(--yel)"><use href="#heart"/></svg>
-  <svg class="fh" style="left:88%;width:34px;height:30px;animation-delay:-6s;animation-duration:8s"><use href="#heart"/></svg>
+  <svg class="fh" style="left:30%;width:20px;height:18px;animation-delay:-2s;animation-duration:9s"><use href="#heart"/></svg>
+  <svg class="fh" style="left:62%;width:26px;height:24px;animation-delay:-4s;fill:var(--yel)"><use href="#heart"/></svg>
+  <svg class="fh" style="left:86%;width:34px;height:30px;animation-delay:-6s;animation-duration:8s"><use href="#heart"/></svg>
   <div class="wrap">
     <div class="lgrid">
       <div>
         <h2 class="love1 rv" id="love1">Not just a celebration of two people, but the beginning of a lifetime of choosing each other.</h2>
         <p class="love2 rv" style="--d:1.4s">Two souls, one beautiful beginning, and countless memories yet to come.</p>
       </div>
-      <div class="pop" style="--d:.4s">
-        <div class="deck" id="deck" role="button" tabindex="0" aria-label="Photo stack, tap to see the next photo">
-          <span class="pol" style="--c:var(--tq)"><img src="p1.jpg" alt="Hadeer and Abdelrahman by the river at night" width="512" height="720" loading="lazy"></span>
-          <span class="pol" style="--c:var(--yel)"><img src="p3.jpg" alt="Hadeer with her bouquet beside Abdelrahman" width="576" height="720" loading="lazy"></span>
-          <span class="pol" style="--c:#fff"><img src="p2.jpg" alt="Abdelrahman and Hadeer taking a selfie" width="576" height="720" loading="lazy"></span>
-        </div>
-        <span class="hint">Tap the photos</span>
-      </div>
+      <svg class="bq pop" style="--d:.4s" viewBox="40 170 120 150" aria-hidden="true"><path d="M66 214Q100 196 134 214L106 300L94 300Z" fill="#fff0f5" stroke="#3a1d4a" stroke-width="2.5" stroke-linejoin="round"/><path d="M74 218L100 292M126 218L100 292" stroke="#f3c8d7" stroke-width="2"/><g fill="#6cc070" stroke="#3a1d4a" stroke-width="2"><ellipse cx="66" cy="214" rx="9" ry="4.5" transform="rotate(-35 66 214)"/><ellipse cx="134" cy="214" rx="9" ry="4.5" transform="rotate(35 134 214)"/><ellipse cx="84" cy="200" rx="9" ry="4.5" transform="rotate(-70 84 200)"/><ellipse cx="118" cy="198" rx="9" ry="4.5" transform="rotate(70 118 198)"/></g><circle cx="80" cy="212" r="9.5" fill="#ff4f8b" stroke="#3a1d4a" stroke-width="2"/><path d="M76 212a4 4 0 1 1 4 4" fill="none" stroke="#c62a62" stroke-width="2"/><circle cx="95" cy="203" r="9.5" fill="#ffffff" stroke="#3a1d4a" stroke-width="2"/><path d="M91 203a4 4 0 1 1 4 4" fill="none" stroke="#e3d6c6" stroke-width="2"/><circle cx="110" cy="202" r="9.5" fill="#ff4f8b" stroke="#3a1d4a" stroke-width="2"/><path d="M106 202a4 4 0 1 1 4 4" fill="none" stroke="#c62a62" stroke-width="2"/><circle cx="124" cy="211" r="9.5" fill="#ffffff" stroke="#3a1d4a" stroke-width="2"/><path d="M120 211a4 4 0 1 1 4 4" fill="none" stroke="#e3d6c6" stroke-width="2"/><circle cx="87" cy="222" r="9.5" fill="#ffffff" stroke="#3a1d4a" stroke-width="2"/><path d="M83 222a4 4 0 1 1 4 4" fill="none" stroke="#e3d6c6" stroke-width="2"/><circle cx="102" cy="215" r="9.5" fill="#ff4f8b" stroke="#3a1d4a" stroke-width="2"/><path d="M98 215a4 4 0 1 1 4 4" fill="none" stroke="#c62a62" stroke-width="2"/><circle cx="117" cy="222" r="9.5" fill="#ff4f8b" stroke="#3a1d4a" stroke-width="2"/><path d="M113 222a4 4 0 1 1 4 4" fill="none" stroke="#c62a62" stroke-width="2"/><circle cx="100" cy="228" r="9.5" fill="#ffffff" stroke="#3a1d4a" stroke-width="2"/><path d="M96 228a4 4 0 1 1 4 4" fill="none" stroke="#e3d6c6" stroke-width="2"/><circle cx="72" cy="224" r="9.5" fill="#ff4f8b" stroke="#3a1d4a" stroke-width="2"/><path d="M68 224a4 4 0 1 1 4 4" fill="none" stroke="#c62a62" stroke-width="2"/><circle cx="128" cy="224" r="9.5" fill="#ffffff" stroke="#3a1d4a" stroke-width="2"/><path d="M124 224a4 4 0 1 1 4 4" fill="none" stroke="#e3d6c6" stroke-width="2"/></svg>
     </div>
   </div>
 </section>
@@ -337,12 +423,11 @@ section{position:relative;min-height:100svh;display:grid;place-items:center;padd
 #final{background:var(--bg)}
 .fin1{font:700 clamp(26px,4vw,42px)/1.2 Fredoka,sans-serif;max-width:22ch;margin:0 auto}
 .fin2{font:700 clamp(18px,2.4vw,23px)/1.45 Nunito,sans-serif;max-width:32ch;margin:14px auto 0;color:#6b4a78}
-.fph{width:min(460px,88%);margin:clamp(30px,5vh,44px) auto 0;--ar:5/3;--r:-2deg;--c:var(--tq)}
-.fnames{font-size:clamp(40px,7vw,80px);color:var(--pink);text-shadow:4px 4px 0 var(--ink);margin:18px 0 0;line-height:1.25}
+.fduo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:400px;margin:clamp(18px,3vh,30px) auto 0;align-items:end}
+.fduo .char svg{width:min(150px,100%)}
+.fnames{font-size:clamp(40px,7vw,80px);color:var(--pink);text-shadow:4px 4px 0 var(--ink);margin:10px 0 0;line-height:1.25}
 .fdate{display:inline-block;font:700 clamp(20px,2.6vw,26px) Fredoka,sans-serif;background:var(--tq);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:6px 22px;box-shadow:4px 4px 0 var(--ink);margin:16px 0 0}
 .fend{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:30px}
-#boom{font-size:19px;padding:14px 30px;animation:nudge 2.4s ease-in-out infinite}
-@keyframes nudge{0%,80%,100%{rotate:0deg}85%{rotate:-4deg}90%{rotate:4deg}95%{rotate:-2deg}}
 </style>
 <section id="final">
   <span class="blob" style="width:36vmax;height:36vmax;right:-14vmax;top:-12vmax;background:#c9f3ef"></span>
@@ -352,7 +437,60 @@ section{position:relative;min-height:100svh;display:grid;place-items:center;padd
   <div class="wrap">
     <p class="fin1 rv">“Your presence would make our happiness complete.”</p>
     <p class="fin2 rv" style="--d:.2s">“We can’t wait to celebrate this beautiful beginning with you.”</p>
-    <span class="pol fph pop" style="--d:.35s" role="button" tabindex="0" aria-label="Photo of Abdelrahman and Hadeer laughing"><img src="laugh.jpg" alt="Abdelrahman and Hadeer laughing together" width="720" height="436" loading="lazy"></span>
+    <div class="fduo pop" style="--d:.35s">
+      <span class="char a" role="button" tabindex="0" aria-label="Abdelrahman, tap to make him jump"><svg viewBox="0 0 200 400" role="img" aria-label="Cartoon Abdelrahman">
+<ellipse cx="100" cy="393" rx="62" ry="7" fill="#3a1d4a" opacity=".12"/>
+<rect x="68" y="248" width="30" height="136" rx="12" fill="#22305a" stroke="#3a1d4a" stroke-width="3"/>
+<rect x="102" y="248" width="30" height="136" rx="12" fill="#22305a" stroke="#3a1d4a" stroke-width="3"/>
+<ellipse cx="80" cy="386" rx="23" ry="10" fill="#fff" stroke="#3a1d4a" stroke-width="3"/><ellipse cx="120" cy="386" rx="23" ry="10" fill="#fff" stroke="#3a1d4a" stroke-width="3"/>
+<path d="M62 174Q47 212 53 244" fill="none" stroke="#3a1d4a" stroke-width="30" stroke-linecap="round"/><path d="M62 174Q47 212 53 244" fill="none" stroke="#fbf1dc" stroke-width="23" stroke-linecap="round"/>
+<circle cx="53" cy="252" r="11" fill="#e3a982" stroke="#3a1d4a" stroke-width="3"/>
+<path d="M57 166Q100 146 143 166L147 262Q100 274 53 262Z" fill="#fbf1dc" stroke="#3a1d4a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M100 170V262" stroke="#e5d2ab" stroke-width="2"/>
+<g fill="#cdb68a"><circle cx="100" cy="192" r="2.6"/><circle cx="100" cy="214" r="2.6"/><circle cx="100" cy="236" r="2.6"/></g>
+<rect x="89" y="126" width="22" height="30" rx="8" fill="#e3a982" stroke="#3a1d4a" stroke-width="3"/>
+<path d="M83 151L100 173L117 151" fill="#fff8ea" stroke="#3a1d4a" stroke-width="3" stroke-linejoin="round"/>
+<g class="wave"><path d="M140 174Q160 150 168 120" fill="none" stroke="#3a1d4a" stroke-width="30" stroke-linecap="round"/><path d="M140 174Q160 150 168 120" fill="none" stroke="#fbf1dc" stroke-width="23" stroke-linecap="round"/>
+<rect x="157" y="126" width="18" height="9" rx="3" fill="#cfd3dc" stroke="#3a1d4a" stroke-width="2.5" transform="rotate(-68 166 130)"/>
+<circle cx="169" cy="110" r="12" fill="#e3a982" stroke="#3a1d4a" stroke-width="3"/></g>
+<g>
+<circle cx="57" cy="98" r="10" fill="#e3a982" stroke="#3a1d4a" stroke-width="3"/><circle cx="143" cy="98" r="10" fill="#e3a982" stroke="#3a1d4a" stroke-width="3"/>
+<ellipse cx="100" cy="94" rx="44" ry="48" fill="#e3a982" stroke="#3a1d4a" stroke-width="3"/>
+<path d="M57 96Q58 144 100 146Q142 144 143 96Q139 133 100 134Q61 133 57 96Z" fill="#3b2a22"/>
+<path d="M55 92Q51 44 100 40Q149 44 145 92Q137 66 116 63Q100 59 84 63Q63 67 55 92Z" fill="#241814"/>
+<g fill="#241814"><circle cx="66" cy="63" r="9"/><circle cx="80" cy="53" r="10"/><circle cx="98" cy="48" r="10.5"/><circle cx="116" cy="50" r="10"/><circle cx="131" cy="59" r="9"/><circle cx="140" cy="73" r="7"/><circle cx="59" cy="76" r="7"/></g>
+<path d="M71 79Q81 72 92 77M108 77Q119 72 129 79" fill="none" stroke="#241814" stroke-width="5.5" stroke-linecap="round"/>
+<g class="eyes"><path d="M73 94Q81 86 90 94M110 94Q119 86 127 94" fill="none" stroke="#3a1d4a" stroke-width="4" stroke-linecap="round"/></g>
+<path d="M99 99Q105 106 99 110" fill="none" stroke="#3a1d4a" stroke-width="2.5" stroke-linecap="round"/>
+<ellipse cx="71" cy="110" rx="7" ry="4" fill="#ff7f9c" opacity=".5"/><ellipse cx="129" cy="110" rx="7" ry="4" fill="#ff7f9c" opacity=".5"/>
+<path d="M86 115Q100 109 114 115" fill="none" stroke="#3b2a22" stroke-width="4" stroke-linecap="round"/>
+<path d="M80 117Q100 141 120 117Q100 123 80 117Z" fill="#fff" stroke="#3a1d4a" stroke-width="3" stroke-linejoin="round"/>
+</g>
+</svg></span>
+      <span class="char h" role="button" tabindex="0" aria-label="Hadeer, tap to make her jump"><svg viewBox="0 0 200 400" role="img" aria-label="Cartoon Hadeer">
+<ellipse cx="100" cy="393" rx="62" ry="7" fill="#3a1d4a" opacity=".12"/>
+<ellipse cx="86" cy="388" rx="15" ry="7" fill="#fff" stroke="#3a1d4a" stroke-width="3"/><ellipse cx="114" cy="388" rx="15" ry="7" fill="#fff" stroke="#3a1d4a" stroke-width="3"/>
+<path d="M64 168Q100 152 136 168L158 384Q100 394 42 384Z" fill="#fffaf1" stroke="#3a1d4a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M84 280L76 380M116 280L124 380" stroke="#eee1cd" stroke-width="2.5"/>
+<path d="M66 170Q32 212 43 262Q72 273 97 254Q84 214 66 170Z" fill="#fffaf1" stroke="#3a1d4a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M134 170Q168 212 157 262Q128 273 103 254Q116 214 134 170Z" fill="#fffaf1" stroke="#3a1d4a" stroke-width="3" stroke-linejoin="round"/>
+<g>
+<path d="M50 112Q46 38 100 32Q154 38 150 112Q152 160 140 180Q100 198 60 180Q48 160 50 112Z" fill="#2a3d75" stroke="#3a1d4a" stroke-width="3"/>
+<path d="M62 60Q100 40 138 60" fill="none" stroke="#3f58a3" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="100" cy="103" rx="34" ry="40" fill="#f4cdb2" stroke="#3a1d4a" stroke-width="2.5"/>
+<path d="M64 168Q100 186 136 168" fill="none" stroke="#1b2a57" stroke-width="3"/>
+<path d="M79 86Q87 80 95 84M105 84Q113 80 121 86" fill="none" stroke="#4a2f25" stroke-width="3" stroke-linecap="round"/>
+<g class="eyes"><path d="M81 98Q88 91 95 98M105 98Q112 91 119 98M81 98L77 94M119 98L123 94" fill="none" stroke="#3a1d4a" stroke-width="3.5" stroke-linecap="round"/></g>
+<path d="M99 104Q103 109 99 112" fill="none" stroke="#3a1d4a" stroke-width="2.2" stroke-linecap="round"/>
+<ellipse cx="82" cy="113" rx="7" ry="4" fill="#ff7f9c" opacity=".55"/><ellipse cx="118" cy="113" rx="7" ry="4" fill="#ff7f9c" opacity=".55"/>
+<path d="M87 117Q100 132 113 117Q100 121 87 117Z" fill="#fff" stroke="#d64a6e" stroke-width="2.5" stroke-linejoin="round"/>
+</g>
+<g fill="#cfd6e4" stroke="#3a1d4a" stroke-width="1.5"><ellipse cx="80" cy="193" rx="3" ry="4.5"/><ellipse cx="90" cy="198" rx="3" ry="5"/><ellipse cx="110" cy="198" rx="3" ry="5"/><ellipse cx="120" cy="193" rx="3" ry="4.5"/></g>
+<path d="M66 214Q100 196 134 214L106 300L94 300Z" fill="#fff0f5" stroke="#3a1d4a" stroke-width="2.5" stroke-linejoin="round"/><path d="M74 218L100 292M126 218L100 292" stroke="#f3c8d7" stroke-width="2"/><g fill="#6cc070" stroke="#3a1d4a" stroke-width="2"><ellipse cx="66" cy="214" rx="9" ry="4.5" transform="rotate(-35 66 214)"/><ellipse cx="134" cy="214" rx="9" ry="4.5" transform="rotate(35 134 214)"/><ellipse cx="84" cy="200" rx="9" ry="4.5" transform="rotate(-70 84 200)"/><ellipse cx="118" cy="198" rx="9" ry="4.5" transform="rotate(70 118 198)"/></g><circle cx="80" cy="212" r="9.5" fill="#ff4f8b" stroke="#3a1d4a" stroke-width="2"/><path d="M76 212a4 4 0 1 1 4 4" fill="none" stroke="#c62a62" stroke-width="2"/><circle cx="95" cy="203" r="9.5" fill="#ffffff" stroke="#3a1d4a" stroke-width="2"/><path d="M91 203a4 4 0 1 1 4 4" fill="none" stroke="#e3d6c6" stroke-width="2"/><circle cx="110" cy="202" r="9.5" fill="#ff4f8b" stroke="#3a1d4a" stroke-width="2"/><path d="M106 202a4 4 0 1 1 4 4" fill="none" stroke="#c62a62" stroke-width="2"/><circle cx="124" cy="211" r="9.5" fill="#ffffff" stroke="#3a1d4a" stroke-width="2"/><path d="M120 211a4 4 0 1 1 4 4" fill="none" stroke="#e3d6c6" stroke-width="2"/><circle cx="87" cy="222" r="9.5" fill="#ffffff" stroke="#3a1d4a" stroke-width="2"/><path d="M83 222a4 4 0 1 1 4 4" fill="none" stroke="#e3d6c6" stroke-width="2"/><circle cx="102" cy="215" r="9.5" fill="#ff4f8b" stroke="#3a1d4a" stroke-width="2"/><path d="M98 215a4 4 0 1 1 4 4" fill="none" stroke="#c62a62" stroke-width="2"/><circle cx="117" cy="222" r="9.5" fill="#ff4f8b" stroke="#3a1d4a" stroke-width="2"/><path d="M113 222a4 4 0 1 1 4 4" fill="none" stroke="#c62a62" stroke-width="2"/><circle cx="100" cy="228" r="9.5" fill="#ffffff" stroke="#3a1d4a" stroke-width="2"/><path d="M96 228a4 4 0 1 1 4 4" fill="none" stroke="#e3d6c6" stroke-width="2"/><circle cx="72" cy="224" r="9.5" fill="#ff4f8b" stroke="#3a1d4a" stroke-width="2"/><path d="M68 224a4 4 0 1 1 4 4" fill="none" stroke="#c62a62" stroke-width="2"/><circle cx="128" cy="224" r="9.5" fill="#ffffff" stroke="#3a1d4a" stroke-width="2"/><path d="M124 224a4 4 0 1 1 4 4" fill="none" stroke="#e3d6c6" stroke-width="2"/>
+<circle cx="89" cy="252" r="9" fill="#f4cdb2" stroke="#3a1d4a" stroke-width="2.5"/><circle cx="111" cy="252" r="9" fill="#f4cdb2" stroke="#3a1d4a" stroke-width="2.5"/>
+<path d="M107 247h8" stroke="#ffd23f" stroke-width="3" stroke-linecap="round"/>
+</svg></span>
+    </div>
     <h2 class="fnames pac rv" style="--d:.5s">Abdelrahman &amp; Hadeer</h2>
     <p class="fdate rv" style="--d:.6s">January 7, 2027</p>
     <div class="fend rv" style="--d:.75s">
@@ -369,29 +507,23 @@ document.documentElement.classList.add('js');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = s => document.querySelector(s);
 
-/* confetti: paper, dots and little hearts */
+/* confetti */
 const cv = $('#fx'), cx = cv.getContext('2d');
 let W = 0, H = 0, bits = [], anim = false;
 function size(){ const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); }
 size(); addEventListener('resize', size);
 const cols = ['#ff4f8b','#ffd23f','#2ec4b6','#ff9a3c','#8c6cff','#ffffff'];
-function add(x, y, vx, vy, i){ bits.push({x, y, vx, vy, r: Math.random() * 6.283, vr: (Math.random() - .5) * .3, s: 5 + Math.random() * 7, k: i % 7 === 0 ? 2 : i % 3 === 0 ? 1 : 0, c: cols[i % cols.length], life: 0}); }
-function burst(x, y, n, up){
+function burst(x, y, n){
   if (reduce) return;
-  for (let i = 0; i < n; i++) { const a = up ? -Math.PI / 2 + (Math.random() - .5) * 1.1 : Math.random() * 6.283, v = up ? 10 + Math.random() * 9 : 4 + Math.random() * 9;
-    add(x, y, Math.cos(a) * v, Math.sin(a) * v - (up ? 0 : 6), i); }
-  go();
+  for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, v = 4 + Math.random() * 9;
+    bits.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 6, r: Math.random() * 6.283, vr: (Math.random() - .5) * .3, w: 6 + Math.random() * 7, h: 4 + Math.random() * 6, c: cols[i % cols.length], life: 0}); }
+  if (!anim) { anim = true; requestAnimationFrame(step); }
 }
-function rain(n){ if (reduce) return; for (let i = 0; i < n; i++) add(Math.random() * W, -20 - Math.random() * H * .6, (Math.random() - .5) * 2, 2 + Math.random() * 3, i); go(); }
-function go(){ if (!anim) { anim = true; requestAnimationFrame(step); } }
-function heart(s){ cx.beginPath(); cx.moveTo(0, s * .35); cx.bezierCurveTo(-s, -s * .3, -s * .4, -s, 0, -s * .45); cx.bezierCurveTo(s * .4, -s, s, -s * .3, 0, s * .35); cx.fill(); }
 function step(){
   cx.clearRect(0, 0, W, H);
-  bits = bits.filter(b => b.y < H + 40 && b.life < 420);
-  for (const b of bits) { b.vy = Math.min(b.vy + .25, 7); b.vx *= .985; b.x += b.vx + Math.sin(b.life / 12 + b.r) * .6; b.y += b.vy; b.r += b.vr; b.life++;
-    cx.save(); cx.translate(b.x, b.y); cx.rotate(b.r); cx.fillStyle = b.c;
-    if (b.k === 2) heart(b.s * 1.3); else if (b.k === 1) { cx.beginPath(); cx.arc(0, 0, b.s / 2, 0, 6.283); cx.fill(); } else cx.fillRect(-b.s / 2, -b.s / 3, b.s, b.s * .66);
-    cx.restore(); }
+  bits = bits.filter(b => b.y < H + 30 && b.life < 260);
+  for (const b of bits) { b.vy += .28; b.vx *= .985; b.x += b.vx; b.y += b.vy; b.r += b.vr; b.life++;
+    cx.save(); cx.translate(b.x, b.y); cx.rotate(b.r); cx.fillStyle = b.c; cx.fillRect(-b.w/2, -b.h/2, b.w, b.h); cx.restore(); }
   if (bits.length) requestAnimationFrame(step); else { anim = false; cx.clearRect(0, 0, W, H); }
 }
 
@@ -401,14 +533,15 @@ document.body.style.overflow = 'hidden';
 $('#openBtn').addEventListener('click', () => {
   if (opened) return; opened = true;
   gate.classList.add('open');
-  setTimeout(() => burst(W / 2, H / 2, 150), reduce ? 0 : 1100);
+  setTimeout(() => burst(W / 2, H / 2, 140), reduce ? 0 : 1100);
   setTimeout(() => { gate.classList.add('gone'); document.body.style.overflow = ''; revealIn($('#opening')); }, reduce ? 0 : 2700);
 });
 
 /* split words / letters */
 const l1 = $('#love1');
 l1.innerHTML = l1.textContent.trim().split(' ').map((w, i) => `<span class="w" style="transition-delay:${(i * .07).toFixed(2)}s">${w}</span>`).join(' ');
-const eng = $('#eng'); let li = 0;
+const eng = $('#eng');
+let li = 0;
 eng.innerHTML = eng.textContent.split(' ').map(w => `<span style="white-space:nowrap">${[...w].map(c => `<span class="l" style="animation-delay:${(li++ * .07).toFixed(2)}s">${c}</span>`).join('')}</span>`).join(' ');
 
 /* reveal */
@@ -421,27 +554,13 @@ const dots = [...document.querySelectorAll('#dots a')];
 const secIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) dots.forEach(d => d.classList.toggle('on', d.getAttribute('href') === '#' + e.target.id)); }), {rootMargin: '-48% 0px -48% 0px'});
 document.querySelectorAll('main section').forEach(s => secIO.observe(s));
 
-/* tap a photo: wiggle + confetti */
-function press(el, fn){ el.addEventListener('click', fn); el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } }); }
-document.querySelectorAll('.pol:not(.deck .pol), .rph').forEach(p => press(p, () => {
-  p.classList.remove('wig'); void p.offsetWidth; p.classList.add('wig');
-  const r = p.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 3, 40);
-}));
-
-/* photo deck */
-const deck = $('#deck'), cards = [...deck.children], tilt = ['3deg', '-7deg', '8deg'];
-let order = cards.slice().reverse(), busy = false;
-function lay(){ order.forEach((c, i) => { c.style.zIndex = order.length - i; c.style.rotate = tilt[i % tilt.length]; }); }
-lay();
-press(deck, () => {
-  if (busy) return; busy = true;
-  const top = order[0]; top.classList.add('out');
-  const r = deck.getBoundingClientRect(); burst(r.right - 20, r.top + 30, 24);
-  setTimeout(() => { order.push(order.shift()); lay(); top.classList.remove('out'); busy = false; }, reduce ? 0 : 420);
+/* characters jump */
+document.querySelectorAll('.char').forEach(c => {
+  const go = () => { c.classList.remove('jump'); void c.offsetWidth; c.classList.add('jump'); const r = c.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + 20, 30); };
+  c.addEventListener('click', go);
+  c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
 });
-
-/* the big confetti button */
-$('#boom').addEventListener('click', () => { burst(W * .15, H, 110, true); burst(W * .85, H, 110, true); setTimeout(() => rain(140), 350); });
+$('#boom').addEventListener('click', e => { burst(W * .25, H * .6, 90); burst(W * .75, H * .6, 90); });
 
 /* countdown: 7 Jan 2027, 6:30 PM Cairo (UTC+2) */
 const target = Date.UTC(2027, 0, 7, 16, 30);
